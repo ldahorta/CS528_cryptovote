@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Audit Log – {{ election_id }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .card {
+      max-width: 1400px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      background: #ffffff;
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      font-size: 14px;
+      word-break: break-all;
+      text-align: left;
+    }
+    th {
+      background: #f2f2f2;
+    }
+    .actions {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      margin: 5px;
+      background: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .btn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <h1 style="text-align:center;">Phase 4 – Public Bulletin Board</h1>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Encrypted Ballot Ledger</h2>
+
+    {% if entries %}
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Previous Hash</th>
+            <th>Entry Hash</th>
+            <th>Timestamp</th>
+            <th>Ballot Commitment</th>
+            <th>Token (truncated)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in entries %}
+            <tr>
+              <td>{{ e.height }}</td>
+              <td>{{ e.prev_hash }}</td>
+              <td>{{ e.hash }}</td>
+              <td>{{ "%.3f"|format(e.timestamp) }}</td>
+              <td>{{ e.commitment }}</td>
+              <td>{{ e.token_truncated }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No ballots have been recorded yet.</p>
+    {% endif %}
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="{{ url_for('index') }}">Home</a>
+    <a class="btn" href="{{ url_for('results') }}">View Results</a>
+  </div>
+</main>
+
+</body>
+</html>
+

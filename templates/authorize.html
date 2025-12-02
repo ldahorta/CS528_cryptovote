@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Voting Authorization – {{ election_id }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .card {
+      max-width: 1200px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      background: #ffffff;
+      border-radius: 10px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      margin: 5px 0;
+      background: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .btn:hover {
+      background: #0056b3;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #007bff;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .flashes {
+      margin-bottom: 10px;
+    }
+    .flash {
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .flash.error {
+      background: #ffdddd;
+      border: 1px solid #ff9999;
+    }
+    .flash.success {
+      background: #ddffdd;
+      border: 1px solid #99ff99;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <h1 style="text-align:center;">Phase 1 – Validation Committee (M)</h1>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Request a Signed Voting Token</h2>
+
+    <p>
+      Here, the Validation Committee checks your identity (represented by a simple identifier)
+      and provides you with a <strong>signed token</strong> proving your right to vote,
+      without recording your actual ballot.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="flashes">
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" action="{{ url_for('issue_token_route') }}">
+      <label for="user_id">Voter Identifier</label>
+      <input id="user_id" name="user_id" placeholder="ex: student123" required>
+
+      <p class="hint">
+        Demonstration mode: no real database, but each person can only obtain one token.
+      </p>
+
+      <button type="submit">Get My Signed Token</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <a class="btn" href="{{ url_for('index') }}">Back to Home</a>
+  </div>
+</main>
+
+</body>
+</html>
+

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Vote - {{ election_id }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .candidate-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .candidate-row input[type="radio"] {
+      width: auto;
+      margin: 0;
+    }
+    .info-box {
+      background: #f0f2f5;
+      padding: 12px;
+      border-radius: 6px;
+      margin-top: 12px;
+      line-height: 1.4em;
+    }
+    .actions { margin-top: 16px; }
+    ul { margin: 8px 0 0 20px; padding: 0; }
+  </style>
+</head>
+
+<body>
+<header>
+  <h1>Phase 2 – Anonymous Encrypted Voting (Paillier)</h1>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Submit My Ballot</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="flashes">
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" action="{{ url_for('submit_vote') }}">
+
+      <label>Chosen Candidate</label>
+      {% for c in candidates %}
+        <div class="candidate-row">
+          <input type="radio"
+                 id="c{{ loop.index0 }}"
+                 name="candidate"
+                 value="{{ loop.index0 }}"
+                 required>
+          <label for="c{{ loop.index0 }}">{{ c }}</label>
+        </div>
+      {% endfor %}
+
+      <label for="token">Token (t)</label>
+      <textarea id="token" name="token" rows="2" placeholder="Paste your hexadecimal token here" required></textarea>
+
+      <label for="signature">Signature of Committee M on t</label>
+      <textarea id="signature" name="signature" rows="2" placeholder="Paste the associated hexadecimal signature here" required></textarea>
+
+      <div class="info-box">
+        <p>The server checks only:</p>
+        <ul>
+          <li>that the token is validly signed (eligible voter)</li>
+          <li>that the token has not been used before (one vote per person)</li>
+        </ul>
+        <p>The content of your vote is encrypted with Paillier and added to the public ledger.</p>
+      </div>
+
+      <button type="submit" style="margin-top:16px;">Submit My Encrypted Vote</button>
+    </form>
+  </div>
+
+  <div class="card actions">
+    <a class="btn" href="{{ url_for('index') }}">Home</a>
+    <a class="btn" href="{{ url_for('audit') }}">View Public Ledger</a>
+    <a class="btn" href="{{ url_for('results') }}">View Results</a>
+  </div>
+</main>
+
+</body>
+</html>
+

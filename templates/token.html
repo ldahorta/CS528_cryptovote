@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Your Signed Token – {{ election_id }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    pre {
+      background: #f7f7f7;
+      padding: 10px;
+      border-radius: 6px;
+      width: 100%;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 15px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      margin: 5px;
+      background: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .btn:hover {
+      background: #0056b3;
+    }
+    .actions {
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <h1 style="text-align:center;">Signed Voting Token</h1>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Keep This Information</h2>
+
+    <p>Voter: <strong>{{ user_id }}</strong></p>
+
+    <p><strong>Token (t)</strong>:</p>
+    <pre>{{ token }}</pre>
+
+    <p><strong>Signature of Committee M on t</strong>:</p>
+    <pre>{{ signature }}</pre>
+
+    <p>
+      Save this token and its signature.<br>
+      You will need them to cast your vote.<br>
+      Do not share them with anyone.
+    </p>
+
+    <div class="actions">
+      <a class="btn" href="{{ url_for('vote_page') }}">Go to Voting Page</a>
+      <a class="btn" href="{{ url_for('index') }}">Home</a>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>
+

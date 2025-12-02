@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Results - {{ election_id }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Voting Results</h1>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Homomorphic Tally</h2>
+
+      {% if totals %}
+      <table>
+        <thead>
+          <tr>
+            <th>Candidate</th>
+            <th>Number of Votes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in range(candidates|length) %}
+            <tr>
+              <td>{{ candidates[i] }}</td>
+              <td>{{ totals[i] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p>No votes have been recorded yet.</p>
+      {% endif %}
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="{{ url_for('index') }}">Home</a>
+      <a class="btn" href="{{ url_for('audit') }}">Public Audit</a>
+    </div>
+  </main>
+</body>
+</html>
+
