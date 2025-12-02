@@ -6,7 +6,6 @@ Lucie Valentine DA HORTA
 
 Thomas CHAVOT
 
-[toc]
 
 ## Overview
 
